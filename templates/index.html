@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <nav class="navbar">
+        <div class="logo">Estate<span>AI.</span></div>
+        <div class="nav-tag">✦ AI POWERED PREDICTION</div>
+    </nav>
+
+    <main class="main">
+
+        <section class="hero">
+
+            <div class="tag">SMART REAL ESTATE TECHNOLOGY</div>
+
+            <h1>Discover Your Home's <span>True Value.</span></h1>
+
+            <p>
+                Predict house prices using Machine Learning.
+                Enter your property details and get an estimated
+                price in seconds.
+            </p>
+
+            <div class="feature">
+                <span>✦ Machine Learning</span>
+                <span>✦ Smart Prediction</span>
+                <span>✦ Instant Results</span>
+            </div>
+
+        </section>
+
+        <section class="form-card">
+
+            <h2>Property Details</h2>
+            <p class="subtitle">Enter your house information below.</p>
+
+            <form action="/predict" method="POST">
+
+                <label>House Quality (1-10)</label>
+                <input type="number" name="quality"
+                       min="1" max="10" required
+                       placeholder="Example: 7">
+
+                <label>Living Area (sq ft)</label>
+                <input type="number" name="area"
+                       min="1" required
+                       placeholder="Example: 2000">
+
+                <label>Garage Capacity (Cars)</label>
+                <input type="number" name="garage"
+                       min="0" required
+                       placeholder="Example: 2">
+
+                <button type="submit">
+                    Predict Property Price →
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Built with Machine Learning | House Price Prediction Project
+    </footer>
+
+</div>
+
+</body>
+</html>

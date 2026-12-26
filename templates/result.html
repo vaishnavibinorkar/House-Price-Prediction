@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <nav class="navbar">
+            <div class="logo">Estate<span>AI.</span></div>
+            <div class="nav-tag">✦ PREDICTION COMPLETE</div>
+        </nav>
+
+        <main class="main">
+
+            <section class="hero">
+                <div class="tag">YOUR PROPERTY ESTIMATE</div>
+                <h1>Your Home.<br><span>Your Value.</span></h1>
+                <p>
+                    Your Machine Learning model has generated
+                    an estimated property price.
+                </p>
+            </section>
+
+            <section class="form-card">
+                <h2>Estimated Property Value</h2>
+                <p class="subtitle">AI-generated demo estimate</p>
+
+                <div class="price">
+                    ₹ {{ "{:,.2f}".format(price) }}
+                </div>
+
+                <a href="/" class="back-link">
+                    ← Calculate Another Property
+                </a>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            House Price Prediction | Machine Learning Project
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
