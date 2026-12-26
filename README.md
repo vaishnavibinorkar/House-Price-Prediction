@@ -90,7 +90,7 @@ House-Price-Prediction/
 ## 🌐 Website Preview
 
 ### Home Page
-![Home Page](screenshots/home.png)
+![Home Page](screenshots/home.png.png)
 
 ### Prediction Result
 ![Prediction Result](screenshots/result.png)
