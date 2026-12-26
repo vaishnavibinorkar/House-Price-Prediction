@@ -87,6 +87,13 @@ House-Price-Prediction/
 ├── README.md
 └── .gitignore
 ```
+## 🌐 Website Preview
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Prediction Result
+![Prediction Result](screenshots/result.png)
 
 ## 📚 What I Learned
 
