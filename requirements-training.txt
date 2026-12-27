@@ -1,0 +1,7 @@
+# Inherit common scientific dependencies without duplicating their pins.
+-r requirements.txt
+
+# Optional exploratory data analysis.
+seaborn==0.13.2
+
+# XGBoost remains optional for model comparison; no version is pinned here.

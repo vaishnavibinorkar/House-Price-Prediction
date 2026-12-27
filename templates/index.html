@@ -44,30 +44,175 @@
         <section class="form-card">
 
             <h2>Property Details</h2>
-            <p class="subtitle">Enter your house information below.</p>
+            <p class="subtitle">Enter all 18 house details. Missing fields are validated before prediction.</p>
+
+            {% if error_summary %}
+            <div class="form-error-summary" role="alert">{{ error_summary }}</div>
+            {% endif %}
 
             <form action="/predict" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="input-grid">
+                    <div class="form-field">
+                        <label for="quality">House Quality (1-10)</label>
+                        <p class="form-help">Overall material and finish quality.</p>
+                        <input id="quality" type="number" name="quality" min="1" max="10" step="1" required
+                               value="{{ form_values.get('quality', '') }}" placeholder="Example: 7">
+                        {% if field_errors.get('quality') %}<span class="field-error">{{ field_errors['quality'] }}</span>{% endif %}
+                    </div>
 
-                <label>House Quality (1-10)</label>
-                <input type="number" name="quality"
-                       min="1" max="10" required
-                       placeholder="Example: 7">
+                    <div class="form-field">
+                        <label for="area">Above-Ground Living Area (sq ft)</label>
+                        <p class="form-help">Finished living space above ground.</p>
+                        <input id="area" type="number" name="area" min="334" max="5642" step="1" required
+                               value="{{ form_values.get('area', '') }}" placeholder="334 to 5,642">
+                        {% if field_errors.get('area') %}<span class="field-error">{{ field_errors['area'] }}</span>{% endif %}
+                    </div>
 
-                <label>Living Area (sq ft)</label>
-                <input type="number" name="area"
-                       min="1" required
-                       placeholder="Example: 2000">
+                    <div class="form-field">
+                        <label for="garage">Garage Capacity (Cars)</label>
+                        <p class="form-help">Number of cars the garage can hold.</p>
+                        <input id="garage" type="number" name="garage" min="0" max="4" step="1" required
+                               value="{{ form_values.get('garage', '') }}" placeholder="0 to 4">
+                        {% if field_errors.get('garage') %}<span class="field-error">{{ field_errors['garage'] }}</span>{% endif %}
+                    </div>
 
-                <label>Garage Capacity (Cars)</label>
-                <input type="number" name="garage"
-                       min="0" required
-                       placeholder="Example: 2">
+                    <div class="form-field">
+                        <label for="OverallCond">Overall Condition (1-9)</label>
+                        <p class="form-help">General condition of the house.</p>
+                        <input id="OverallCond" type="number" name="OverallCond" min="1" max="9" step="1" required
+                               value="{{ form_values.get('OverallCond', '') }}" placeholder="Example: 5">
+                        {% if field_errors.get('OverallCond') %}<span class="field-error">{{ field_errors['OverallCond'] }}</span>{% endif %}
+                    </div>
 
-                <button type="submit">
-                    Predict Property Price →
-                </button>
+                    <div class="form-field">
+                        <label for="YearBuilt">Year Built</label>
+                        <p class="form-help">Original construction year (1872-2010).</p>
+                        <input id="YearBuilt" type="number" name="YearBuilt" min="1872" max="2010" step="1" required
+                               value="{{ form_values.get('YearBuilt', '') }}" placeholder="Example: 2000">
+                        {% if field_errors.get('YearBuilt') %}<span class="field-error">{{ field_errors['YearBuilt'] }}</span>{% endif %}
+                    </div>
 
+                    <div class="form-field">
+                        <label for="YearRemodAdd">Year Remodeled</label>
+                        <p class="form-help">If not remodeled, this equals the build year. Training values are 1950-2010; older unremodeled homes are outside the supported range.</p>
+                        <input id="YearRemodAdd" type="number" name="YearRemodAdd" min="1950" max="2010" step="1" required
+                               value="{{ form_values.get('YearRemodAdd', '') }}" placeholder="Example: 2005">
+                        {% if field_errors.get('YearRemodAdd') %}<span class="field-error">{{ field_errors['YearRemodAdd'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="YrSold">Year Sold</label>
+                        <p class="form-help">Sale year represented in the training data.</p>
+                        <input id="YrSold" type="number" name="YrSold" min="2006" max="2010" step="1" required
+                               value="{{ form_values.get('YrSold', '') }}" placeholder="2006 to 2010">
+                        {% if field_errors.get('YrSold') %}<span class="field-error">{{ field_errors['YrSold'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="LotArea">Lot Area (sq ft)</label>
+                        <p class="form-help">Total land area; most training lots are about 3,312-17,401 sq ft.</p>
+                        <input id="LotArea" type="number" name="LotArea" min="1300" max="215245" step="1" required
+                               value="{{ form_values.get('LotArea', '') }}" placeholder="Example: 10,000">
+                        {% if field_errors.get('LotArea') %}<span class="field-error">{{ field_errors['LotArea'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="TotalBsmtSF">Basement Area (sq ft)</label>
+                        <p class="form-help">Use 0 when the house has no basement.</p>
+                        <input id="TotalBsmtSF" type="number" name="TotalBsmtSF" min="0" max="6110" step="1" required
+                               value="{{ form_values.get('TotalBsmtSF', '') }}" placeholder="Example: 1,000">
+                        {% if field_errors.get('TotalBsmtSF') %}<span class="field-error">{{ field_errors['TotalBsmtSF'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="BsmtFullBath">Full Bathrooms in Basement</label>
+                        <p class="form-help">Number of full bathrooms below ground.</p>
+                        <input id="BsmtFullBath" type="number" name="BsmtFullBath" min="0" max="3" step="1" required
+                               value="{{ form_values.get('BsmtFullBath', '') }}" placeholder="0 to 3">
+                        {% if field_errors.get('BsmtFullBath') %}<span class="field-error">{{ field_errors['BsmtFullBath'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="BsmtHalfBath">Half Bathrooms in Basement</label>
+                        <p class="form-help">Number of half bathrooms below ground.</p>
+                        <input id="BsmtHalfBath" type="number" name="BsmtHalfBath" min="0" max="2" step="1" required
+                               value="{{ form_values.get('BsmtHalfBath', '') }}" placeholder="0 to 2">
+                        {% if field_errors.get('BsmtHalfBath') %}<span class="field-error">{{ field_errors['BsmtHalfBath'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="FullBath">Full Bathrooms Above Ground</label>
+                        <p class="form-help">Number of full bathrooms above ground.</p>
+                        <input id="FullBath" type="number" name="FullBath" min="0" max="3" step="1" required
+                               value="{{ form_values.get('FullBath', '') }}" placeholder="0 to 3">
+                        {% if field_errors.get('FullBath') %}<span class="field-error">{{ field_errors['FullBath'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="HalfBath">Half Bathrooms Above Ground</label>
+                        <p class="form-help">Number of half bathrooms above ground.</p>
+                        <input id="HalfBath" type="number" name="HalfBath" min="0" max="2" step="1" required
+                               value="{{ form_values.get('HalfBath', '') }}" placeholder="0 to 2">
+                        {% if field_errors.get('HalfBath') %}<span class="field-error">{{ field_errors['HalfBath'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Fireplaces">Fireplaces</label>
+                        <p class="form-help">Number of fireplaces in the house.</p>
+                        <input id="Fireplaces" type="number" name="Fireplaces" min="0" max="3" step="1" required
+                               value="{{ form_values.get('Fireplaces', '') }}" placeholder="0 to 3">
+                        {% if field_errors.get('Fireplaces') %}<span class="field-error">{{ field_errors['Fireplaces'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="1stFlrSF">First-Floor Area (sq ft)</label>
+                        <p class="form-help">Area of the first floor (334-4,692 sq ft in training data).</p>
+                        <input id="1stFlrSF" type="number" name="1stFlrSF" min="334" max="4692" step="1" required
+                               value="{{ form_values.get('1stFlrSF', '') }}" placeholder="Example: 1,200">
+                        {% if field_errors.get('1stFlrSF') %}<span class="field-error">{{ field_errors['1stFlrSF'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="BedroomAbvGr">Bedrooms Above Ground</label>
+                        <p class="form-help">Count of bedrooms above ground.</p>
+                        <input id="BedroomAbvGr" type="number" name="BedroomAbvGr" min="0" max="8" step="1" required
+                               value="{{ form_values.get('BedroomAbvGr', '') }}" placeholder="Example: 3">
+                        {% if field_errors.get('BedroomAbvGr') %}<span class="field-error">{{ field_errors['BedroomAbvGr'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="KitchenQual">Kitchen Quality</label>
+                        <p class="form-help">Choose the closest training-data rating.</p>
+                        <select id="KitchenQual" name="KitchenQual" required>
+                            <option value="" disabled {% if not form_values.get('KitchenQual') %}selected{% endif %}>Choose a rating</option>
+                            {% for value in dropdown_options['KitchenQual'] %}
+                            <option value="{{ value }}" {% if form_values.get('KitchenQual') == value %}selected{% endif %}>
+                                {% if value == 'Ex' %}Excellent{% elif value == 'Gd' %}Good{% elif value == 'TA' %}Typical/Average{% elif value == 'Fa' %}Fair{% endif %} ({{ value }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% if field_errors.get('KitchenQual') %}<span class="field-error">{{ field_errors['KitchenQual'] }}</span>{% endif %}
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Neighborhood">Neighborhood</label>
+                        <p class="form-help">Choose a neighborhood from the Ames training data.</p>
+                        <select id="Neighborhood" name="Neighborhood" required>
+                            <option value="" disabled {% if not form_values.get('Neighborhood') %}selected{% endif %}>Choose a neighborhood</option>
+                            {% for value in dropdown_options['Neighborhood'] %}
+                            <option value="{{ value }}" {% if form_values.get('Neighborhood') == value %}selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if field_errors.get('Neighborhood') %}<span class="field-error">{{ field_errors['Neighborhood'] }}</span>{% endif %}
+                    </div>
+                </div>
+
+                <button type="submit">Predict Property Price →</button>
             </form>
+
+            <a href="{{ url_for('compare') }}" class="back-link">Compare two houses →</a>
+            <a href="{{ url_for('prediction_history') }}" class="back-link">View prediction history →</a>
 
         </section>
 

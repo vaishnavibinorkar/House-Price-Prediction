@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | EstateAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}">
+</head>
+<body>
+    <div class="page history-page">
+        <nav class="navbar">
+            <a class="logo" href="/">Estate<span>AI.</span></a>
+            <div class="nav-tag">✦ PREDICTION HISTORY</div>
+        </nav>
+
+        <main class="history-main">
+            <header class="history-heading">
+                <div class="tag">YOUR SAVED ESTIMATES</div>
+                <h1>Prediction <span>history</span></h1>
+                <p>Review or remove predictions saved by this local application.</p>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="history-message history-message-{{ category }}" role="status">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endwith %}
+
+            {% if history_error %}
+            <div class="history-message history-message-error" role="alert">
+                {{ history_error }}
+            </div>
+            {% elif records %}
+            <section class="history-record-list" aria-label="Saved predictions">
+                {% for record in records %}
+                <article class="history-record-card">
+                    <div class="history-record-heading">
+                        <div>
+                            <span class="history-type history-type-{{ record.prediction_type }}">
+                                {% if record.prediction_type == 'single' %}Single House{% else %}House Comparison{% endif %}
+                            </span>
+                            <p class="history-timestamp">
+                                <time datetime="{{ record.timestamp_utc }}">{{ record.timestamp_display }}</time>
+                            </p>
+                        </div>
+                        <a class="history-details-link"
+                           href="{{ url_for('prediction_history_detail', record_id=record.id) }}">
+                            View details →
+                        </a>
+                    </div>
+
+                    {% if record.prediction_type == 'single' %}
+                    <p class="history-price-label">Predicted house price</p>
+                    <p class="history-price">₹ {{ "{:,.2f}".format(record.single_price) }}</p>
+                    {% else %}
+                    <div class="history-pair-prices">
+                        <div>
+                            <p class="history-price-label">House A</p>
+                            <p class="history-price">₹ {{ "{:,.2f}".format(record.price_a) }}</p>
+                        </div>
+                        <div>
+                            <p class="history-price-label">House B</p>
+                            <p class="history-price">₹ {{ "{:,.2f}".format(record.price_b) }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </section>
+            {% else %}
+            <section class="history-empty">
+                <h2>No saved predictions yet</h2>
+                <p>Successful single-house predictions and comparisons will appear here.</p>
+            </section>
+            {% endif %}
+
+            <div class="history-actions">
+                <a class="back-link" href="/">Make a single-house prediction</a>
+                <a class="back-link" href="{{ url_for('compare') }}">Compare two houses</a>
+            </div>
+        </main>
+
+        <footer class="footer">Prediction history is stored locally in SQLite.</footer>
+    </div>
+</body>
+</html>

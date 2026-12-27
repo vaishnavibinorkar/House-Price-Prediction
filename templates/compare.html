@@ -1,0 +1,107 @@
+{% macro house_fields(prefix, form_values, field_errors) %}
+<div class="compare-fields">
+    {% for input_name, specification in numeric_inputs.items() %}
+    {% set field_name = prefix ~ '_' ~ input_name %}
+    <div class="compare-field">
+        <label for="{{ field_name }}">{{ specification.label }} ({{ specification.minimum }}-{{ specification.maximum }})</label>
+        <p class="compare-help">Enter a whole number within the allowed range.</p>
+        <input
+            id="{{ field_name }}"
+            type="number"
+            name="{{ field_name }}"
+            min="{{ specification.minimum }}"
+            max="{{ specification.maximum }}"
+            step="1"
+            required
+            value="{{ form_values.get(input_name, '') }}"
+            placeholder="{{ specification.minimum }} to {{ specification.maximum }}">
+        {% if field_errors.get(input_name) %}
+        <span class="field-error" role="alert">{{ field_errors[input_name] }}</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    {% for feature in categorical_inputs %}
+    {% set field_name = prefix ~ '_' ~ feature %}
+    <div class="compare-field">
+        <label for="{{ field_name }}">{% if feature == 'KitchenQual' %}Kitchen Quality{% else %}Neighborhood{% endif %}</label>
+        <p class="compare-help">Choose a value found in the training data.</p>
+        <select id="{{ field_name }}" name="{{ field_name }}" required>
+            <option value="" disabled {% if not form_values.get(feature) %}selected{% endif %}>Choose a value</option>
+            {% if form_values.get(feature) and form_values.get(feature) not in dropdown_options[feature] %}
+            <option value="{{ form_values[feature] }}" selected>Unrecognized value: {{ form_values[feature] }}</option>
+            {% endif %}
+            {% for value in dropdown_options[feature] %}
+            <option value="{{ value }}" {% if form_values.get(feature) == value %}selected{% endif %}>
+                {% if feature == 'KitchenQual' %}
+                    {% if value == 'Ex' %}Excellent{% elif value == 'Gd' %}Good{% elif value == 'TA' %}Typical/Average{% elif value == 'Fa' %}Fair{% else %}{{ value }}{% endif %} ({{ value }})
+                {% else %}
+                    {{ value }}
+                {% endif %}
+            </option>
+            {% endfor %}
+        </select>
+        {% if field_errors.get(feature) %}
+        <span class="field-error" role="alert">{{ field_errors[feature] }}</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Houses | EstateAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='comparison.css') }}">
+</head>
+<body>
+    <div class="page comparison-page">
+        <nav class="navbar">
+            <a class="logo" href="/">Estate<span>AI.</span></a>
+            <div class="nav-tag">✦ HOUSE COMPARISON</div>
+        </nav>
+
+        <main class="comparison-main">
+            <header class="comparison-heading">
+                <div class="tag">COMPARE TWO PROPERTIES</div>
+                <h1>Which home fits <span>your needs?</span></h1>
+                <p>Enter the same 18 details for each house to compare estimates fairly.</p>
+            </header>
+
+            {% if error_summary %}
+            <div class="form-error-summary" role="alert">{{ error_summary }}</div>
+            {% endif %}
+
+            <form action="{{ url_for('compare') }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="compare-form-grid">
+                    <fieldset class="compare-house-card">
+                        <legend><span class="house-letter">A</span> House A</legend>
+                        <p class="compare-card-intro">Enter details for the first house.</p>
+                        {{ house_fields('a', form_values_a, field_errors_a) }}
+                    </fieldset>
+
+                    <fieldset class="compare-house-card compare-house-b">
+                        <legend><span class="house-letter">B</span> House B</legend>
+                        <p class="compare-card-intro">Enter details for the second house.</p>
+                        {{ house_fields('b', form_values_b, field_errors_b) }}
+                    </fieldset>
+                </div>
+
+                <button class="compare-submit" type="submit">Compare house estimates →</button>
+            </form>
+
+            <a href="/" class="back-link comparison-back-link">← Return to single-house prediction</a>
+            <a href="{{ url_for('prediction_history') }}" class="back-link comparison-back-link">
+                View prediction history →
+            </a>
+        </main>
+
+        <footer class="footer">House Price Prediction | Machine Learning Project</footer>
+    </div>
+</body>
+</html>

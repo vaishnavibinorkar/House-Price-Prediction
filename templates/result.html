@@ -4,52 +4,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result</title>
-
+    <title>Prediction Dashboard | EstateAI</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-
-    <div class="page">
-
+    <div class="page dashboard-page">
         <nav class="navbar">
-            <div class="logo">Estate<span>AI.</span></div>
+            <a class="logo" href="/">Estate<span>AI.</span></a>
             <div class="nav-tag">✦ PREDICTION COMPLETE</div>
         </nav>
 
-        <main class="main">
-
-            <section class="hero">
+        <main class="dashboard-main">
+            {% if history_warning %}
+            <div class="explanation-warning" role="status">{{ history_warning }}</div>
+            {% endif %}
+            <header class="dashboard-heading">
                 <div class="tag">YOUR PROPERTY ESTIMATE</div>
-                <h1>Your Home.<br><span>Your Value.</span></h1>
-                <p>
-                    Your Machine Learning model has generated
-                    an estimated property price.
-                </p>
-            </section>
+                <h1>Prediction <span>dashboard</span></h1>
+                <p>Your estimate and the factors that influenced this specific prediction.</p>
+            </header>
 
-            <section class="form-card">
-                <h2>Estimated Property Value</h2>
-                <p class="subtitle">AI-generated demo estimate</p>
-
-                <div class="price">
-                    ₹ {{ "{:,.2f}".format(price) }}
+            <section class="prediction-summary" aria-labelledby="summary-title">
+                <div class="prediction-value">
+                    <p class="summary-eyebrow">LATEST PREDICTED HOUSE PRICE</p>
+                    <h2 id="summary-title">₹ {{ "{:,.2f}".format(price) }}</h2>
+                    <p class="summary-caption">Estimate from your submitted property details</p>
                 </div>
-
-                <a href="/" class="back-link">
-                    ← Calculate Another Property
-                </a>
+                <div class="summary-context">
+                    <span class="summary-pill">18 details submitted</span>
+                    <p>
+                        The saved model pipeline produced this estimate. Other model
+                        inputs use training-data defaults.
+                    </p>
+                    <p class="explanation-note">
+                        SHAP values describe how the model arrived at this estimate;
+                        they do not show causes of a home's price.
+                    </p>
+                </div>
             </section>
 
+            <div class="dashboard-grid">
+                <section class="dashboard-card impact-card" aria-labelledby="impact-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-kicker">LOCAL MODEL EXPLANATION</p>
+                            <h2 id="impact-title">What influenced this estimate?</h2>
+                        </div>
+                        <span class="card-badge">SHAP</span>
+                    </div>
+
+                    {% if explanation %}
+                    <p class="card-description">
+                        The chart shows up to five positive and five negative SHAP
+                        contributions from this request. Rightward bars push the
+                        estimate up; leftward bars push it down.
+                    </p>
+
+                    <div class="impact-chart" role="img"
+                         aria-label="Top positive and negative SHAP contributions for this prediction. Positive bars raise the estimate and negative bars lower it.">
+                        {% for item in chart_features %}
+                        <div class="impact-row">
+                            <span class="impact-label">{{ item.feature }}</span>
+                            <div class="impact-track" aria-hidden="true">
+                                <span class="impact-zero"></span>
+                                <svg class="impact-bars" viewBox="0 0 100 18" preserveAspectRatio="none">
+                                {% if item.value >= 0 %}
+                                    <rect class="impact-bar-positive" x="50" y="3" width="{{ item.bar_width }}" height="12" rx="6" />
+                                {% else %}
+                                    <rect class="impact-bar-negative" x="{{ item.bar_left }}" y="3" width="{{ item.bar_width }}" height="12" rx="6" />
+                                {% endif %}
+                                </svg>
+                            </div>
+                            <strong class="impact-value {% if item.value >= 0 %}contribution-positive{% else %}contribution-negative{% endif %}">
+                                {% if item.value >= 0 %}
+                                +₹{{ "{:,.2f}".format(item.value) }}
+                                {% else %}
+                                −₹{{ "{:,.2f}".format(item.value | abs) }}
+                                {% endif %}
+                            </strong>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="impact-axis-labels" aria-hidden="true">
+                        <span>Lowers estimate</span><span>0</span><span>Raises estimate</span>
+                    </div>
+
+                    <h3 class="subsection-title">Top 5 by absolute impact</h3>
+                    <ul class="contribution-list">
+                        {% for item in top_features %}
+                        <li class="{% if item.value >= 0 %}contribution-positive{% else %}contribution-negative{% endif %}">
+                            <span>{{ item.feature }}</span>
+                            <strong>
+                                {% if item.value >= 0 %}
+                                +₹{{ "{:,.2f}".format(item.value) }}
+                                {% else %}
+                                −₹{{ "{:,.2f}".format(item.value | abs) }}
+                                {% endif %}
+                            </strong>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3 class="subsection-title">Positive contributions</h3>
+                    <ul class="contribution-list">
+                        {% for item in positive_features %}
+                        <li class="contribution-positive">
+                            <span>{{ item.feature }}</span>
+                            <strong>+₹{{ "{:,.2f}".format(item.value) }}</strong>
+                        </li>
+                        {% else %}
+                        <li>No positive contributions for this house.</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3 class="subsection-title">Negative contributions</h3>
+                    <ul class="contribution-list">
+                        {% for item in negative_features %}
+                        <li class="contribution-negative">
+                            <span>{{ item.feature }}</span>
+                            <strong>−₹{{ "{:,.2f}".format(item.value | abs) }}</strong>
+                        </li>
+                        {% else %}
+                        <li>No negative contributions for this house.</li>
+                        {% endfor %}
+                    </ul>
+
+                    <details class="waterfall-details">
+                        <summary>View detailed SHAP waterfall</summary>
+                        <img
+                            class="waterfall-chart"
+                            src="data:image/png;base64,{{ explanation.waterfall_image }}"
+                            alt="SHAP waterfall chart showing feature contributions to this prediction">
+                    </details>
+                    {% elif explanation_error %}
+                    <div class="explanation-warning" role="status">
+                        {{ explanation_error }}
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="dashboard-card inputs-card" aria-labelledby="inputs-title">
+                    <div class="card-heading">
+                        <div>
+                            <p class="card-kicker">YOUR SUBMISSION</p>
+                            <h2 id="inputs-title">House details</h2>
+                        </div>
+                        <span class="card-badge">18 INPUTS</span>
+                    </div>
+                    <p class="card-description">
+                        These are the values used for this prediction.
+                    </p>
+                    <dl class="property-summary">
+                        {% for item in input_summary %}
+                        <div class="property-item">
+                            <dt>{{ item.label }}</dt>
+                            <dd>{{ item.display_value }}</dd>
+                        </div>
+                        {% endfor %}
+                    </dl>
+                </section>
+            </div>
+
+            <a href="/" class="back-link dashboard-back-link">← Calculate another property</a>
+            <a href="{{ url_for('prediction_history') }}" class="back-link dashboard-back-link">
+                View prediction history
+            </a>
         </main>
 
         <footer class="footer">
             House Price Prediction | Machine Learning Project
         </footer>
-
     </div>
-
 </body>
 
 </html>

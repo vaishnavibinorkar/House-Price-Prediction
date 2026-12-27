@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Details | EstateAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='history.css') }}">
+</head>
+<body>
+    <div class="page history-page">
+        <nav class="navbar">
+            <a class="logo" href="/">Estate<span>AI.</span></a>
+            <div class="nav-tag">✦ SAVED PREDICTION</div>
+        </nav>
+
+        <main class="history-main">
+            {% if history_error %}
+            <div class="history-message history-message-error" role="alert">
+                {{ history_error }}
+            </div>
+            {% else %}
+            <header class="history-heading">
+                <div class="tag">
+                    {% if record.prediction_type == 'single' %}SINGLE HOUSE{% else %}HOUSE COMPARISON{% endif %}
+                </div>
+                <h1>Prediction <span>details</span></h1>
+                <p><time datetime="{{ record.timestamp_utc }}">{{ record.timestamp_display }}</time></p>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="history-message history-message-{{ category }}" role="status">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endwith %}
+
+            {% if record.prediction_type == 'single' %}
+            <section class="history-price-card">
+                <p class="history-price-label">Predicted house price</p>
+                <p class="history-price">₹ {{ "{:,.2f}".format(record.houses[0].predicted_price) }}</p>
+            </section>
+            <section class="history-detail-card">
+                <h2>Submitted house details</h2>
+                <dl class="history-input-list">
+                    {% for item in record.houses[0].input_summary %}
+                    <div>
+                        <dt>{{ item.label }}</dt>
+                        <dd>{{ item.display_value }}</dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+            </section>
+            {% else %}
+            <section class="history-pair-prices history-price-card">
+                {% for house in record.houses %}
+                <div>
+                    <p class="history-price-label">House {{ house.house_label }}</p>
+                    <p class="history-price">₹ {{ "{:,.2f}".format(house.predicted_price) }}</p>
+                </div>
+                {% endfor %}
+            </section>
+            <section class="history-detail-card">
+                <h2>Submitted house details</h2>
+                <div class="history-table-scroll">
+                    <table class="history-input-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Input</th>
+                                <th scope="col">House A</th>
+                                <th scope="col">House B</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item_a in record.houses[0].input_summary %}
+                            {% set item_b = record.houses[1].input_summary[loop.index0] %}
+                            <tr>
+                                <th scope="row">{{ item_a.label }}</th>
+                                <td>{{ item_a.display_value }}</td>
+                                <td>{{ item_b.display_value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {% endif %}
+
+            <section class="history-delete-card">
+                <h2>Delete this record?</h2>
+                <p>This permanently removes the saved prediction and its input values.</p>
+                <form method="post"
+                      action="{{ url_for('delete_prediction_history', record_id=record.id) }}"
+                      onsubmit="return confirm('Delete this prediction history record?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="history-delete-button" type="submit">Delete history record</button>
+                </form>
+            </section>
+            {% endif %}
+
+            <a class="back-link history-back-link" href="{{ url_for('prediction_history') }}">
+                ← Back to prediction history
+            </a>
+        </main>
+
+        <footer class="footer">Prediction history is stored locally in SQLite.</footer>
+    </div>
+</body>
+</html>

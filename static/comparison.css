@@ -1,0 +1,495 @@
+.comparison-page .navbar {
+    margin: 0 auto 34px;
+    max-width: 1160px;
+}
+
+.comparison-page .logo {
+    text-decoration: none;
+}
+
+.comparison-main {
+    display: grid;
+    gap: 22px;
+    margin: 0 auto;
+    max-width: 1160px;
+}
+
+.comparison-heading .tag {
+    margin-bottom: 9px;
+}
+
+.comparison-heading h1 {
+    color: #29234f;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.15;
+}
+
+.comparison-heading h1 span {
+    color: #8056df;
+}
+
+.comparison-heading > p,
+.panel-note {
+    color: #77768c;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+.compare-form-grid {
+    align-items: start;
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compare-house-card {
+    background: #fff;
+    border: 1px solid #e9e2fa;
+    border-radius: 20px;
+    box-shadow: 0 14px 38px #29234f0c;
+    min-inline-size: 0;
+    padding: 22px;
+}
+
+.compare-house-b {
+    border-color: #e4eaf5;
+}
+
+.compare-house-card legend {
+    color: #29234f;
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 0 9px;
+}
+
+.house-letter {
+    align-items: center;
+    background: #eee8ff;
+    border-radius: 50%;
+    color: #7146cb;
+    display: inline-flex;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    height: 27px;
+    justify-content: center;
+    margin-right: 6px;
+    width: 27px;
+}
+
+.compare-house-b .house-letter {
+    background: #eaf0fb;
+    color: #4d6796;
+}
+
+.compare-card-intro {
+    color: #77768c;
+    font-size: 12px;
+    margin: 2px 0 10px;
+}
+
+.compare-fields {
+    display: grid;
+    gap: 0 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compare-field {
+    min-width: 0;
+}
+
+.compare-field label {
+    font-size: 11px;
+    margin: 14px 0 6px;
+}
+
+.compare-help {
+    color: #858398;
+    font-size: 10px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.compare-field input,
+.compare-field select {
+    font-family: inherit;
+    font-size: 13px;
+    min-height: 44px;
+    padding: 10px;
+    width: 100%;
+}
+
+.compare-field select {
+    background: #f8f7fc;
+    border: 1px solid #e9e5f3;
+    border-radius: 11px;
+    color: #29234f;
+}
+
+.compare-field input:focus,
+.compare-field select:focus {
+    border-color: #8056df;
+    box-shadow: 0 0 0 3px #8056df18;
+    outline: none;
+}
+
+.compare-submit {
+    display: block;
+    margin: 24px auto 0;
+    max-width: 460px;
+}
+
+.comparison-back-link {
+    margin-top: 0;
+}
+
+.price-cards {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.compare-price-card,
+.comparison-panel {
+    background: #fff;
+    border: 1px solid #eeebf7;
+    border-radius: 20px;
+    box-shadow: 0 14px 38px #29234f0c;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 28px);
+}
+
+.compare-price-card {
+    background: linear-gradient(135deg, #fff, #f7f3ff);
+}
+
+.house-b-price {
+    background: linear-gradient(135deg, #fff, #f3f6fc);
+}
+
+.difference-card {
+    background: linear-gradient(135deg, #fff, #f4f8f5);
+}
+
+.compare-price-card h2 {
+    color: #29234f;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(23px, 3vw, 32px);
+    line-height: 1.2;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.compare-price-card > p:last-child {
+    color: #77768c;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 9px;
+}
+
+.higher-house {
+    color: #4c755d !important;
+    font-weight: 700;
+}
+
+.comparison-panel {
+    padding: clamp(20px, 3vw, 30px);
+}
+
+.section-heading h2 {
+    color: #29234f;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(20px, 2.5vw, 25px);
+    line-height: 1.25;
+    margin-top: 5px;
+}
+
+.price-chart {
+    display: grid;
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.price-chart-row {
+    align-items: center;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(64px, .55fr) minmax(100px, 2fr) minmax(96px, auto);
+}
+
+.price-chart-label {
+    color: #514f67;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.price-chart-track {
+    background: #f1eff7;
+    border-radius: 999px;
+    height: 19px;
+    overflow: hidden;
+}
+
+.price-chart-bar {
+    border-radius: inherit;
+    display: block;
+    height: 100%;
+    min-width: 2px;
+}
+
+.price-chart-bar-a {
+    background: linear-gradient(90deg, #7950d8, #a16ce9);
+}
+
+.price-chart-bar-b {
+    background: linear-gradient(90deg, #5975a5, #8da4ca);
+}
+
+.price-chart-row strong {
+    color: #29234f;
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.panel-note {
+    font-size: 11px;
+}
+
+.table-scroll {
+    margin-top: 17px;
+    overflow-x: auto;
+}
+
+.input-comparison-table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.input-comparison-table th,
+.input-comparison-table td {
+    border-bottom: 1px solid #f0eef6;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    padding: 11px 12px;
+    text-align: left;
+}
+
+.input-comparison-table thead th {
+    background: #f8f7fc;
+    color: #514777;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.input-comparison-table th:first-child {
+    width: 44%;
+}
+
+.input-comparison-table tbody th {
+    color: #66647a;
+    font-weight: 600;
+}
+
+.input-comparison-table tbody td {
+    color: #29234f;
+    font-weight: 700;
+}
+
+.input-comparison-table .input-different td {
+    background: #faf8ff;
+}
+
+.defaults-disclosure {
+    background: #f8f7fc;
+    border-radius: 10px;
+    color: #77768c;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+    padding: 12px 14px;
+}
+
+.shap-comparison {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shap-house-card {
+    min-width: 0;
+}
+
+.shap-subheading {
+    color: #45425d;
+    font-size: 12px;
+    margin: 20px 0 8px;
+}
+
+.top-contributor-list {
+    list-style: none;
+}
+
+.top-contributor-list li {
+    align-items: flex-start;
+    border-bottom: 1px solid #f1eff7;
+    display: flex;
+    font-size: 11px;
+    gap: 10px;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+    padding: 9px 0;
+}
+
+.top-contributor-list strong {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.shap-direction-chart {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.shap-direction-row {
+    align-items: center;
+    display: grid;
+    gap: 9px;
+    grid-template-columns: minmax(90px, 1fr) minmax(75px, 1fr) minmax(78px, auto);
+}
+
+.shap-direction-label {
+    color: #66647a;
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.shap-direction-track {
+    background: #f4f2f9;
+    border-radius: 999px;
+    height: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.shap-direction-zero {
+    background: #c7c2d4;
+    height: 100%;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    width: 1px;
+    z-index: 1;
+}
+
+.shap-direction-bar {
+    border-radius: 999px;
+    bottom: 3px;
+    position: absolute;
+    top: 3px;
+}
+
+.direction-positive {
+    background: #48a77c;
+}
+
+.direction-negative {
+    background: #d56b80;
+}
+
+.shap-direction-row strong {
+    font-size: 9px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.comparison-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.comparison-actions .back-link {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .compare-form-grid,
+    .shap-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .price-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .difference-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .comparison-page {
+        padding: 22px 5%;
+    }
+
+    .comparison-page .navbar {
+        margin-bottom: 27px;
+    }
+
+    .comparison-page .nav-tag {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .compare-house-card {
+        padding: 17px;
+    }
+
+    .compare-fields {
+        gap: 0 10px;
+    }
+
+    .price-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .difference-card {
+        grid-column: auto;
+    }
+
+    .price-chart-row {
+        gap: 8px;
+        grid-template-columns: minmax(55px, .55fr) minmax(70px, 1.4fr) minmax(88px, auto);
+    }
+
+    .price-chart-row strong {
+        font-size: 10px;
+    }
+
+    .input-comparison-table th,
+    .input-comparison-table td {
+        font-size: 10px;
+        padding: 9px 6px;
+    }
+
+    .input-comparison-table th:first-child {
+        width: 43%;
+    }
+
+    .shap-direction-row {
+        gap: 7px;
+        grid-template-columns: minmax(80px, 1fr) minmax(65px, 1fr) minmax(72px, auto);
+    }
+
+    .shap-direction-row strong {
+        font-size: 8px;
+    }
+}
